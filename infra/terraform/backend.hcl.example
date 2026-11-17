@@ -1,0 +1,5 @@
+bucket         = "taskflow-tfstate-<account-id>"
+key            = "taskflow/dev/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "taskflow-tflock"
+encrypt        = true
