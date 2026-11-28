@@ -46,7 +46,13 @@ variable "app_port" {
 }
 
 variable "image_tag" {
-  description = "Tag da imagem no ECR que a instância vai executar"
+  description = "Tag (SHA do commit) da imagem que a instância sobe no boot; vazio = aguarda o primeiro deploy do pipeline"
   type        = string
-  default     = "latest"
+  default     = ""
+}
+
+variable "github_repository" {
+  description = "Repositório GitHub (owner/nome) autorizado a assumir a role de deploy via OIDC"
+  type        = string
+  default     = "Gui089/taskflow-devops"
 }

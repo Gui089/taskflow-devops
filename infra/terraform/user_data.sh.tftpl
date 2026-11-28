@@ -4,9 +4,13 @@ set -euo pipefail
 dnf install -y docker
 systemctl enable --now docker
 
+%{ if image_tag != "" ~}
 aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${registry}
 
 docker run -d --name taskflow --restart unless-stopped \
   -p ${app_port}:8000 \
   -e APP_VERSION=${app_version} \
   ${image}
+%{ else ~}
+echo "Nenhuma image_tag definida: o container sobe no primeiro deploy do pipeline (scripts/deploy-ec2.sh)"
+%{ endif ~}

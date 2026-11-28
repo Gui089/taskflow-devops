@@ -17,3 +17,8 @@ output "api_url" {
   description = "Endpoint público da API"
   value       = "http://${aws_instance.app.public_dns}:${var.app_port}"
 }
+
+output "github_deploy_role_arn" {
+  description = "ARN da role assumida pelo pipeline (configurar como variável AWS_DEPLOY_ROLE_ARN no GitHub)"
+  value       = aws_iam_role.github_deploy.arn
+}
