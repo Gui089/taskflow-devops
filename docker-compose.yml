@@ -1,0 +1,33 @@
+# Ambiente local completo: API + Prometheus coletando /metrics.
+# Uso: TASKFLOW_IMAGE=ghcr.io/gui089/taskflow-devops:<sha> ./scripts/deploy-compose.sh
+services:
+  api:
+    image: ${TASKFLOW_IMAGE:-taskflow:local}
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
+    env_file: .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      api:
+        condition: service_healthy

@@ -3,17 +3,21 @@ import os
 from fastapi import FastAPI, HTTPException, Response, status
 
 from app.models import Task, TaskCreate, TaskStatus, TaskUpdate
+from app.observability import configure_logging, instrument
 from app.repository import InvalidTransitionError, TaskNotFoundError, TaskRepository
 
 APP_VERSION = os.getenv("APP_VERSION", "dev")
+APP_ENV = os.getenv("APP_ENV", "local")
 
+configure_logging(os.getenv("LOG_LEVEL", "INFO"))
 app = FastAPI(title="TaskFlow API", version=APP_VERSION)
+instrument(app)
 repo = TaskRepository()
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "version": APP_VERSION}
+    return {"status": "ok", "version": APP_VERSION, "environment": APP_ENV}
 
 
 @app.get("/tasks", response_model=list[Task])

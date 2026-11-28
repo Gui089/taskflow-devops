@@ -1,0 +1,27 @@
+groups:
+  - name: taskflow
+    rules:
+      - alert: TaskflowFora
+        expr: up{job="taskflow"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "API TaskFlow não responde ao scrape há 1 minuto"
+
+      - alert: TaskflowTaxaDeErro5xx
+        expr: |
+          sum(rate(taskflow_http_requests_total{status=~"5.."}[5m]))
+            / sum(rate(taskflow_http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Mais de 5% das requisições retornando 5xx"
+
+      - alert: TaskflowLatenciaAlta
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(taskflow_http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "p95 de latência acima de 500 ms"

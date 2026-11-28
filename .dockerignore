@@ -5,3 +5,8 @@ __pycache__
 tests
 infra
 docs
+k8s
+scripts
+monitoring
+*.md
+.env*

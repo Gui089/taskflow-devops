@@ -59,6 +59,7 @@ resource "aws_instance" "app" {
     image       = "${aws_ecr_repository.app.repository_url}:${var.image_tag}"
     app_port    = var.app_port
     app_version = var.image_tag
+    image_tag   = var.image_tag
   })
   user_data_replace_on_change = true
 

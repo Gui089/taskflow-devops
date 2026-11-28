@@ -1,0 +1,9 @@
+# Riscos aceitos conscientemente: cada linha tem motivo e condição de saída.
+
+# Egress liberado no SG da EC2: a instância precisa alcançar ECR e SSM e não há
+# VPC endpoints. Sai daqui quando os endpoints (ecr.api, ecr.dkr, s3, ssm) forem criados.
+AVD-AWS-0104
+
+# Subnet pública com IP público: sem ALB, a API é servida direto pela instância.
+# Sai daqui quando a instância for para subnet privada atrás de um ALB.
+AVD-AWS-0164
