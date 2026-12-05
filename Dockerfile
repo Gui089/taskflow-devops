@@ -1,5 +1,5 @@
 # Estágio 1: instala as dependências num virtualenv isolado.
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
@@ -9,7 +9,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 # Estágio 2: imagem final sem pip cache, sem ferramentas de build e sem root.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ARG APP_VERSION=dev
 LABEL org.opencontainers.image.title="taskflow" \
